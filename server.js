@@ -15,11 +15,7 @@ app.use(bodyparser.json())
 
 // Call de DB connection Method
 mongoose
-.connect(db,{
-    useNewUrlParser:true,
-    useUnifiedTopology:true,
-    useFindAndModify:false
-})
+.connect(db)
 .then(()=>console.log('MongoDB Connected....'))
 .catch(err => console.log(err))
 
@@ -33,7 +29,7 @@ if(process.env.NODE_ENV === 'production'){
     //Set static folder
     app.use(express.static('client/build'))
 
-    app.get('*',(req,res)=>{
+    app.get('/{*splat}',(req,res)=>{
 res.sendFile(path.resolve(__dirname,'client','build','index.html'))
     })
 }
